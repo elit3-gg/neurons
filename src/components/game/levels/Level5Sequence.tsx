@@ -72,17 +72,22 @@ export function Level5Sequence({ onComplete }: LevelProps) {
                 </div>
             )}
 
-            {gameState === "memorize" && displayIdx < sequence.length && sequence[displayIdx] && (
-                <motion.div
-                    key={displayIdx}
-                    initial={{ scale: 0, rotate: -20 }}
-                    animate={{ scale: 1, rotate: 0 }}
-                    exit={{ scale: 0, rotate: 20 }}
-                    className="w-40 h-40 bg-card border-4 border-border rounded-3xl flex items-center justify-center shadow-xl"
-                >
-                    {React.createElement(sequence[displayIdx].icon, { className: `w-20 h-20 ${sequence[displayIdx].color}` })}
-                </motion.div>
-            )}
+            {gameState === "memorize" && (() => {
+                const item = sequence[displayIdx];
+                if (!item) return null;
+
+                return (
+                    <motion.div
+                        key={displayIdx}
+                        initial={{ scale: 0, rotate: -20 }}
+                        animate={{ scale: 1, rotate: 0 }}
+                        exit={{ scale: 0, rotate: 20 }}
+                        className="w-40 h-40 bg-card border-4 border-border rounded-3xl flex items-center justify-center shadow-xl"
+                    >
+                        {React.createElement(item.icon, { className: `w-20 h-20 ${item.color}` })}
+                    </motion.div>
+                );
+            })()}
 
             {gameState === "input" && (
                 <div className="space-y-8 w-full max-w-md">
