@@ -38,7 +38,7 @@ const generateBrainParticles = (count: number) => {
 
         // Fix: Use modulo to safely access color palette
         const colorIndex = Math.floor(Math.random() * colorPalette.length)
-        const color = colorPalette[colorIndex] ?? colorPalette[0] // Fallback ensures no undefined
+        const color = colorPalette[colorIndex] ?? (colorPalette[0] || new THREE.Color("#ffffff"))
 
         colors[i * 3] = color.r
         colors[i * 3 + 1] = color.g

@@ -21,6 +21,49 @@ export const LEVELS = [
     { id: 5, name: "Grandmaster", component: Level5Sequence, color: "bg-pink-600", icon: Trophy },
 ]
 
+const LiquidBackground = () => (
+    <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10 rounded-3xl">
+        <div className="absolute inset-0 bg-background/80 backdrop-blur-sm z-10" />
+        <motion.div
+            animate={{
+                scale: [1, 1.2, 1],
+                rotate: [0, 90, 0],
+            }}
+            transition={{
+                duration: 20,
+                repeat: Infinity,
+                ease: "linear"
+            }}
+            className="absolute -top-[50%] -left-[50%] w-[100%] h-[100%] bg-primary/20 rounded-full blur-[100px]"
+        />
+        <motion.div
+            animate={{
+                scale: [1, 1.1, 1],
+                x: [0, 100, 0],
+                y: [0, 50, 0],
+            }}
+            transition={{
+                duration: 15,
+                repeat: Infinity,
+                ease: "easeInOut"
+            }}
+            className="absolute top-[20%] right-[20%] w-[80%] h-[80%] bg-secondary/30 rounded-full blur-[120px]"
+        />
+        <motion.div
+            animate={{
+                scale: [1, 1.3, 1],
+                x: [0, -50, 0],
+            }}
+            transition={{
+                duration: 18,
+                repeat: Infinity,
+                ease: "easeInOut"
+            }}
+            className="absolute -bottom-[20%] left-[20%] w-[70%] h-[70%] bg-blue-500/10 rounded-full blur-[100px]"
+        />
+    </div>
+)
+
 export function MindGymArena() {
     const [currentLevel, setCurrentLevel] = React.useState(1)
     const [unlockedLevels, setUnlockedLevels] = React.useState([1])
@@ -42,9 +85,11 @@ export function MindGymArena() {
     const ActiveComponent = LEVELS.find(l => l.id === currentLevel)?.component || Level1Memory
 
     return (
-        <div className="w-full max-w-4xl mx-auto">
+        <div className="w-full max-w-4xl mx-auto relative isolate">
+            <LiquidBackground />
+
             {/* HUD */}
-            <div className="bg-card rounded-t-3xl border-b border-border p-4 flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm">
+            <div className="bg-background/40 backdrop-blur-md rounded-t-3xl border-b border-white/20 dark:border-white/10 p-4 flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm relative z-20">
                 <div className="flex items-center gap-4 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 no-scrollbar" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
                     {LEVELS.map((level) => {
                         const isUnlocked = unlockedLevels.includes(level.id)
@@ -82,7 +127,7 @@ export function MindGymArena() {
             </div>
 
             {/* Game Area */}
-            <div className="bg-muted/30 rounded-b-3xl border border-t-0 border-border min-h-[500px] relative overflow-hidden flex flex-col">
+            <div className="bg-background/20 backdrop-blur-md rounded-b-3xl border border-t-0 border-white/20 dark:border-white/10 min-h-[500px] relative overflow-hidden flex flex-col shadow-xl z-20">
                 <AnimatePresence mode="wait">
                     <motion.div
                         key={currentLevel}

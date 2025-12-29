@@ -72,7 +72,7 @@ export function Level5Sequence({ onComplete }: LevelProps) {
                 </div>
             )}
 
-            {gameState === "memorize" && displayIdx < sequence.length && (
+            {gameState === "memorize" && displayIdx < sequence.length && sequence[displayIdx] && (
                 <motion.div
                     key={displayIdx}
                     initial={{ scale: 0, rotate: -20 }}

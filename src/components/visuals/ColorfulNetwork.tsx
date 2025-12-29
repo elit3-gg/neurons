@@ -29,7 +29,7 @@ const generateNetwork = (count: number) => {
         positions[i * 3 + 1] = y
         positions[i * 3 + 2] = z
 
-        const color = colorPalette[Math.floor(Math.random() * colorPalette.length)] || colorPalette[0]
+        const color = colorPalette[Math.floor(Math.random() * colorPalette.length)] || (colorPalette[0] || new THREE.Color("#FF6B6B"))
         colors[i * 3] = color.r
         colors[i * 3 + 1] = color.g
         colors[i * 3 + 2] = color.b
